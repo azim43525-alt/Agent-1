@@ -1,0 +1,6 @@
+{
+  "name": "My Personal Agent",
+  "description": "Multilingual voice-first personal AI agent with wake-word standby, smart alarms, live screen vision, Shorts studio, and YouTube/Facebook upload scheduling.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

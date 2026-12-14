@@ -1,0 +1,2 @@
+-keep class com.azimbhai.myaiagent.** { *; }
+-dontwarn com.google.ai.client.generativeai.**

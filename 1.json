@@ -1,0 +1,45 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "my-ai-agent-v1-schema",
+    "entities": [
+      {
+        "tableName": "ai_reply_history",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `sender` TEXT NOT NULL, `sourceApp` TEXT NOT NULL, `aiReplyText` TEXT NOT NULL, `detectedLanguage` TEXT NOT NULL, `replyCount` INTEGER NOT NULL, `status` TEXT NOT NULL, `createdAtEpochMs` INTEGER NOT NULL)",
+        "fields": [
+          { "fieldPath": "id", "columnName": "id", "affinity": "INTEGER", "notNull": true },
+          { "fieldPath": "sender", "columnName": "sender", "affinity": "TEXT", "notNull": true },
+          { "fieldPath": "sourceApp", "columnName": "sourceApp", "affinity": "TEXT", "notNull": true },
+          { "fieldPath": "aiReplyText", "columnName": "aiReplyText", "affinity": "TEXT", "notNull": true },
+          { "fieldPath": "detectedLanguage", "columnName": "detectedLanguage", "affinity": "TEXT", "notNull": true },
+          { "fieldPath": "replyCount", "columnName": "replyCount", "affinity": "INTEGER", "notNull": true },
+          { "fieldPath": "status", "columnName": "status", "affinity": "TEXT", "notNull": true },
+          { "fieldPath": "createdAtEpochMs", "columnName": "createdAtEpochMs", "affinity": "INTEGER", "notNull": true }
+        ],
+        "primaryKey": { "autoGenerate": true, "columnNames": ["id"] }
+      },
+      {
+        "tableName": "sender_reply_limits",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`sessionKey` TEXT NOT NULL, `replyCount` INTEGER NOT NULL, `updatedAtEpochMs` INTEGER NOT NULL, PRIMARY KEY(`sessionKey`))",
+        "fields": [
+          { "fieldPath": "sessionKey", "columnName": "sessionKey", "affinity": "TEXT", "notNull": true },
+          { "fieldPath": "replyCount", "columnName": "replyCount", "affinity": "INTEGER", "notNull": true },
+          { "fieldPath": "updatedAtEpochMs", "columnName": "updatedAtEpochMs", "affinity": "INTEGER", "notNull": true }
+        ],
+        "primaryKey": { "autoGenerate": false, "columnNames": ["sessionKey"] }
+      },
+      {
+        "tableName": "memories",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `content` TEXT NOT NULL, `category` TEXT NOT NULL, `createdAtEpochMs` INTEGER NOT NULL)",
+        "fields": [
+          { "fieldPath": "id", "columnName": "id", "affinity": "INTEGER", "notNull": true },
+          { "fieldPath": "content", "columnName": "content", "affinity": "TEXT", "notNull": true },
+          { "fieldPath": "category", "columnName": "category", "affinity": "TEXT", "notNull": true },
+          { "fieldPath": "createdAtEpochMs", "columnName": "createdAtEpochMs", "affinity": "INTEGER", "notNull": true }
+        ],
+        "primaryKey": { "autoGenerate": true, "columnNames": ["id"] }
+      }
+    ]
+  }
+}

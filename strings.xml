@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">My AI Agent</string>
+    <string name="brand_short">MY AGENT</string>
+    <string name="notification_listener_label">My AI Agent Direct Message Bridge</string>
+</resources>
